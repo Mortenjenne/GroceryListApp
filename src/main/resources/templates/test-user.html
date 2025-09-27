@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Test Bruger</title>
+</head>
+<body>
+<h1>Test Database Data</h1>
+
+<p th:text="'ID: ' + ${user.id}">ID: 1</p>
+<p th:text="'Email: ' + ${user.email}">Email: test@example.com</p>
+<p th:text="'Fornavn: ' + ${user.firstname}">Fornavn: Test</p>
+<p th:text="'Efternavn: ' + ${user.lastname}">Efternavn: Testensen</p>
+<p th:text="'Telefon: ' + ${user.phoneNumber}">Telefon: 12345678</p>
+
+<a href="/">Tilbage til hjem</a>
+</body>
+</html>
