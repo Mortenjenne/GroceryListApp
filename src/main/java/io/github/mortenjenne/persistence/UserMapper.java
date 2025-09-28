@@ -63,17 +63,18 @@ public class UserMapper {
             return result;
         }
 
-        public User createUser(User user) throws DatabaseException {
+        public User createUser(String firstName, String lastName, String password, String phoneNumber, String email) throws DatabaseException {
             boolean result = false;
             int newId = 0;
+            User user = null;
             String sql = "insert into member (firstname, lastname, password, email, phone) values (?,?,?,?,?)";
             try (Connection connection = connectionPool.getConnection()) {
                 try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS )) {
-                    ps.setString(1, user.getFirstname());
-                    ps.setString(2, user.getLastname());
-                    ps.setString(3, user.getPassword());
-                    ps.setString(4, user.getEmail());
-                    ps.setString(5, user.getPhoneNumber());
+                    ps.setString(1, firstName);
+                    ps.setString(2, lastName);
+                    ps.setString(3, password);
+                    ps.setString(4, email);
+                    ps.setString(5, phoneNumber);
                     int rowsAffected = ps.executeUpdate();
                     if (rowsAffected == 1){
                         result = true;
@@ -81,10 +82,9 @@ public class UserMapper {
                     ResultSet idResultset = ps.getGeneratedKeys();
                     if (idResultset.next()){
                         newId = idResultset.getInt(1);
-                        user.setId(newId);
-                    } else {
-                        user = null;
+                        user = new User(newId,firstName,lastName,password,phoneNumber,email);
                     }
+
                 } catch (SQLException e) {
                     throw new DatabaseException("Fejl ved hentning af alle medlemmer: " + e.getMessage(), e);
                 }
@@ -120,4 +120,21 @@ public class UserMapper {
             return result;
         }
 
+
+
+     public boolean emailExists(String email) throws DatabaseException {
+            boolean result = false;
+            String sql = "SELECT FROM account WHERE email = ?";
+            try(Connection connection = connectionPool.getConnection();
+            PreparedStatement ps = connection.prepareStatement(sql)){
+
+                int rowsAffected = ps.executeUpdate();
+                if (rowsAffected == 1){
+                    result = true;
+                }
+            }catch (SQLException e){
+                throw new DatabaseException("Fejl ved hentning af email");
+            }
+            return result;
+    }
 }
