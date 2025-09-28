@@ -14,6 +14,28 @@ public class ItemMapper {
         this.connectionPool = connectionPool;
     }
 
+    public Item getItemById(int itemId) throws DatabaseException {
+        String sql = "SELECT item_id, name, bought FROM item WHERE item_id = ?";
+
+        try (Connection connection = connectionPool.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setInt(1, itemId);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return new Item(
+                        rs.getInt("item_id"),
+                        rs.getString("name"),
+                        rs.getBoolean("bought")
+                );
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Couldn't get item", e);
+        }
+        return null;
+    }
+
     public Item addItem(Item item, int listId) throws DatabaseException {
         String sql = "INSERT INTO item (name, bought, list_id) VALUES (?, ?, ?)";
 

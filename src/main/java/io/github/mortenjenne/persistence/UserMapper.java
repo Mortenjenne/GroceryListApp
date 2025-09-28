@@ -63,7 +63,7 @@ public class UserMapper {
             return result;
         }
 
-        public User insertUser(User user) throws DatabaseException {
+        public User createUser(User user) throws DatabaseException {
             boolean result = false;
             int newId = 0;
             String sql = "insert into member (firstname, lastname, password, email, phone) values (?,?,?,?,?)";
